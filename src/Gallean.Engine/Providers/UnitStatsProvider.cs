@@ -276,7 +276,7 @@ public sealed class UnitStatsProvider(
 
     public UnitUpgrade GetUnitUpgrade(UnitDefinitionId unitDefinitionId, bool isTypeLocked, WorldPlayerBuildings buildings)
     {
-        return UnitUpgradeCalculator.GetUpgrade(unitDefinitionId, isTypeLocked, buildings, definitions);
+        return UnitUpgradeCalculator.GetUpgrade(unitDefinitionId, isTypeLocked, buildings, definitions, globals.Evolution);
     }
 
     public UnitCosts GetUnitCosts(UnitDefinitionId unitDefinitionId, int level)

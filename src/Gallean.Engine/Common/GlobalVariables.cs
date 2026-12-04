@@ -4,6 +4,7 @@ namespace Gallean.Engine;
 
 public sealed record GlobalVariables
 {
+    public EvolutionRules? Evolution { get; init; }
     internal int AccuracyBonusAiEasy { get; init; } = -15;
     internal int AccuracyBonusAiAverage { get; init; } = 0;
     internal int AccuracyBonusAiHard { get; init; } = 5;

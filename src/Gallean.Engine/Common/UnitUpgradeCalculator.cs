@@ -8,7 +8,8 @@ internal static class UnitUpgradeCalculator
         UnitDefinitionId unitId,
         bool isTypeLocked,
         WorldPlayerBuildings buildings,
-        IGameDefinitionProvider definitions)
+        IGameDefinitionProvider definitions,
+        EvolutionRules? evolution = null)
     {
         ImmutableArray<UnitUpgradeDefinition> upgrades = isTypeLocked ? [] : definitions.GetUnitUpgrades(unitId);
         UnitDefinitionId? blockedUnitId = null;
@@ -36,7 +37,7 @@ internal static class UnitUpgradeCalculator
             }
         }
 
-        if (blockedUnitId is not null)
+        if (blockedUnitId is not null && evolution is null)
         {
             return new UnitUpgrade.Blocked(blockedUnitId.Value);
         }

@@ -68,7 +68,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, ScenarioLibraryConfi
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value);
-        GlobalVariables globals = new();
+        GlobalVariables globals = new() { Evolution = EvolutionRules.FromEnvironment() };
         Scenario scenario = ScenarioLoader.Load(
             globalDatabase.Value,
             scenarioDatabase,
@@ -90,7 +90,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, ScenarioLibraryConfi
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value);
-        GlobalVariables globals = new();
+        GlobalVariables globals = new() { Evolution = EvolutionRules.FromEnvironment() };
         Scenario scenario = ScenarioLoader.Create(
             globalDatabase.Value,
             scenarioDatabase,

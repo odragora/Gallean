@@ -43,6 +43,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new TurnStartedRestoreMovementRule(context),
             new TurnStartedCityRiotRule(context),
             new TurnStartedGenerateResourcesRule(context),
+            new EvolutionUnitUpgradeRule(context),
             new TurnStartedUpgradeAiLeadersRule(context),
             new TurnStartedGrantAiAutoExperienceRule(context),
             new TriggerScenarioEventsRule(context)

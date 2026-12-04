@@ -19,7 +19,7 @@ internal sealed class WorldBattleUnitUpgradeResolver(
         }
 
         WorldPlayerBuildings buildings = unit.Side == BattleSide.Attacker ? attackerBuildings : defenderBuildings;
-        UnitUpgrade upgrade = UnitUpgradeCalculator.GetUpgrade(unit.DefinitionId, unit.IsTypeLocked, buildings, context.Definitions);
+        UnitUpgrade upgrade = UnitUpgradeCalculator.GetUpgrade(unit.DefinitionId, unit.IsTypeLocked, buildings, context.Definitions, context.Globals.Evolution);
 
         return upgrade switch
         {
