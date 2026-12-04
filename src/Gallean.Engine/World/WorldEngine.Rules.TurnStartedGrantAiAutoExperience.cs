@@ -12,7 +12,7 @@ internal partial class WorldEngine
         {
             WorldPlayer player = state.Players[ev.PlayerId];
 
-            if (!player.IsAi)
+            if (!player.IsAi || Context.Globals.Evolution is not null)
             {
                 return EventRuleResult<WorldEvent>.Empty;
             }

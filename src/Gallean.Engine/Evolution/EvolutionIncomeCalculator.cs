@@ -24,4 +24,19 @@ internal static class EvolutionIncomeCalculator
 
         return new WorldResourceSet(gold, 0, 0, 0, 0, 0);
     }
+
+    /// <summary>
+    /// Evolution mode: AI players get bonus gold on harder difficulties instead of free experience.
+    /// </summary>
+    public static WorldResourceSet AddAiBonusGold(WorldResourceSet income, WorldDifficulty difficulty, GlobalVariables globals)
+    {
+        if (globals.Evolution is not { } evolution)
+        {
+            return income;
+        }
+
+        int percent = evolution.GetAiBonusGoldPercent(difficulty);
+
+        return income with { Gold = income.Gold + (income.Gold * percent / 100) };
+    }
 }

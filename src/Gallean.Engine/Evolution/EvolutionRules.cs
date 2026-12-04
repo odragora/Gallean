@@ -21,6 +21,26 @@ public sealed record EvolutionRules
     /// </summary>
     public ImmutableArray<int> CityGoldIncomeByLevel { get; init; } = [20, 40, 60, 80, 100];
 
+    /// <summary>
+    /// Extra gold, in percent of their income, that AI players get per difficulty. Replaces the free experience
+    /// the AI gets on harder difficulties without the mode.
+    /// </summary>
+    public int AiBonusGoldPercentEasy { get; init; } = 0;
+    public int AiBonusGoldPercentAverage { get; init; } = 25;
+    public int AiBonusGoldPercentHard { get; init; } = 50;
+    public int AiBonusGoldPercentVeryHard { get; init; } = 75;
+
+    public int GetAiBonusGoldPercent(WorldDifficulty difficulty)
+    {
+        return difficulty switch
+        {
+            WorldDifficulty.Easy => AiBonusGoldPercentEasy,
+            WorldDifficulty.Average => AiBonusGoldPercentAverage,
+            WorldDifficulty.Hard => AiBonusGoldPercentHard,
+            WorldDifficulty.VeryHard => AiBonusGoldPercentVeryHard
+        };
+    }
+
     public int GetCityGoldIncome(int cityLevel)
     {
         if (CityGoldIncomeByLevel.IsDefaultOrEmpty || cityLevel < 1)

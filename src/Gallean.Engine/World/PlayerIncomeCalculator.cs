@@ -56,6 +56,7 @@ internal static class PlayerIncomeCalculator
             WorldAiAttitudeDefinition attitude = context.Definitions.GetAiAttitude(player.AiAttitude);
 
             result = ResourceSetCalculator.ScalePercent(result, GetAttitudePercent(attitude, state.Difficulty));
+            result = EvolutionIncomeCalculator.AddAiBonusGold(result, state.Difficulty, context.Globals);
         }
 
         return result;
