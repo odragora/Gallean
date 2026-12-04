@@ -14,7 +14,7 @@ internal partial class BattleEngine
 
             if (item.Side == ev.Side && item.Slot == ev.Slot)
             {
-                items[index] = item with { Used = true };
+                items[index] = item with { Used = !EvolutionItemCalculator.IsReusableInBattle(Context.Definitions.GetItem(ev.ItemId), Context.Globals) };
             }
         }
 
