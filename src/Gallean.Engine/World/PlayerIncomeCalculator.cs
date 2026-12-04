@@ -26,6 +26,8 @@ internal static class PlayerIncomeCalculator
                 }
             }
 
+            nodesIncome = ResourceSetCalculator.Add(nodesIncome, EvolutionIncomeCalculator.GetCitiesIncome(player.Id, state, context));
+
             WorldResourceSet income = Scale(ResourceSetCalculator.Add(raceIncome, nodesIncome), player, state, context);
             WorldResourceSet paidRaceIncome = Scale(raceIncome, player, state, context);
             WorldResourceSet paidNodesIncome = ResourceSetCalculator.Subtract(income, paidRaceIncome);

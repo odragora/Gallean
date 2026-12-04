@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 /// <summary>
@@ -12,6 +14,22 @@ public sealed record EvolutionRules
     public const string EnvironmentVariable = "GALLEAN_EVOLUTION";
 
     public static EvolutionRules Default { get; } = new();
+
+    /// <summary>
+    /// Gold each owned city pays per turn, by city level (index 0 is level 1). Levels past the end use the last value.
+    /// Rioting cities pay nothing. The amount is scaled by difficulty like the rest of the income.
+    /// </summary>
+    public ImmutableArray<int> CityGoldIncomeByLevel { get; init; } = [20, 40, 60, 80, 100];
+
+    public int GetCityGoldIncome(int cityLevel)
+    {
+        if (CityGoldIncomeByLevel.IsDefaultOrEmpty || cityLevel < 1)
+        {
+            return 0;
+        }
+
+        return CityGoldIncomeByLevel[Math.Min(cityLevel, CityGoldIncomeByLevel.Length) - 1];
+    }
 
     public static EvolutionRules? FromEnvironment()
     {
