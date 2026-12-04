@@ -26,9 +26,7 @@ public sealed record WorldPurchaseUnitCommand(
             return WorldCommandResult.Fail(WorldCommandError.CityRioting);
         }
 
-        WorldRaceDefinition raceDefinition = context.Definitions.GetRace(player.Race);
-
-        if (!raceDefinition.Units.Contains(UnitDefinitionId))
+        if (!EvolutionCalculator.GetHireableUnits(player, context.Definitions, context.Globals).Contains(UnitDefinitionId))
         {
             return WorldCommandResult.Fail(WorldCommandError.UnitNotAvailable);
         }

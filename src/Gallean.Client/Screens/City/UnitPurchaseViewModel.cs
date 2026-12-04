@@ -52,11 +52,10 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
     private IReadOnlyList<UnitPurchaseItemViewModel> BuildOptions()
     {
         WorldPlayer player = WorldState.Players[ViewPlayerId];
-        WorldRaceDefinition race = GameModel.Definitions.GetRace(player.Race);
 
         List<UnitPurchaseItemViewModel> result = [];
 
-        foreach (UnitDefinitionId unitDefinitionId in race.Units)
+        foreach (UnitDefinitionId unitDefinitionId in EvolutionCalculator.GetHireableUnits(player, GameModel.Definitions, GameModel.Globals))
         {
             UnitDefinition definition = GameModel.Definitions.GetUnit(unitDefinitionId);
             string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
