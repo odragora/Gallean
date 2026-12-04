@@ -2,7 +2,7 @@ namespace Gallean.Engine;
 
 internal sealed partial class WorldAiPlanner
 {
-    private sealed record ConstructBuildingAction(WorldAiContext Context, int Priority) : AbstractEconomyAction(Context, Priority)
+    private sealed partial record ConstructBuildingAction(WorldAiContext Context, int Priority) : AbstractEconomyAction(Context, Priority)
     {
         private const int MaxBuildingsPerTurn = 1;
 
@@ -11,6 +11,11 @@ internal sealed partial class WorldAiPlanner
             if (memory.Turn.BuildingsConstructed >= MaxBuildingsPerTurn)
             {
                 return null;
+            }
+
+            if (Context.Engine.Globals.Evolution is not null)
+            {
+                return PlanEvolution(state, playerId, memory);
             }
 
             WorldPlayer player = state.Players[playerId];
